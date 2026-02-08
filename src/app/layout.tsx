@@ -8,8 +8,8 @@ import { Navbar } from "@/components/navbar";
 import { Toaster } from "@/components/ui/sonner";
 
 export const metadata: Metadata = {
-  title: "CodePrep - Master Data Structures & Interview Questions",
-  description: "Practice coding interview questions, ace your technical interviews, and land your dream job at top tech companies.",
+  title: "Placement360 - Master Data Structures & Interview Questions",
+  description: "Practice coding interview questions, ace your technical interviews, and land your dream job at top tech companies with Placement360.",
 };
 
 import { AuthProvider } from "@/context/auth-context";
@@ -30,6 +30,7 @@ export default function RootLayout({
             defaultTheme="dark"
             enableSystem
             disableTransitionOnChange
+            storageKey="placement360-theme"
           >
             <Script
               id="orchids-browser-logs"

@@ -12,59 +12,69 @@ import {
   X,
   User,
   LogIn,
+  LogOut,
   LayoutDashboard,
   Trophy,
-  Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
 import { useAuth } from "@/context/auth-context";
+import { PlacementLogo } from "@/components/placement-logo";
 
 export function Navbar() {
   const { theme, setTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const { user, login } = useAuth();
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const navLinks = [
+  // Role-based navigation links
+  const studentNavLinks = [
     { href: "/problems", label: "Problems", icon: Code2 },
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
   ];
 
+  const facultyNavLinks = [
+    { href: "/faculty", label: "Overview", icon: LayoutDashboard },
+    { href: "/faculty/students", label: "Students", icon: User },
+    { href: "/faculty/questions", label: "Questions", icon: Code2 },
+  ];
+
+  const navLinks = user?.role === "faculty" ? facultyNavLinks : studentNavLinks;
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
+
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="relative">
               <div className="absolute inset-0 bg-primary/20 blur-xl rounded-full group-hover:bg-primary/30 transition-colors" />
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-accent">
-                <Zap className="h-5 w-5 text-white" />
-              </div>
+              <PlacementLogo className="h-10 w-10 text-primary" />
             </div>
             <span className="text-xl font-bold tracking-tight">
-              Code<span className="text-primary">Prep</span>
+              Placement<span className="text-primary">360</span>
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted"
-              >
-                <link.icon className="h-4 w-4" />
-                {link.label}
-              </Link>
-            ))}
-          </div>
+          {/* Show nav links only when logged in */}
+          {user && (
+            <div className="hidden md:flex items-center gap-1">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted"
+                >
+                  <link.icon className="h-4 w-4" />
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          )}
 
           <div className="flex items-center gap-2">
             {mounted && (
@@ -82,34 +92,30 @@ export function Navbar() {
               </motion.div>
             )}
 
-            <div className="hidden md:flex items-center gap-2 mr-2 border-l pl-4 ml-2">
-              <Switch
-                id="faculty-mode"
-                checked={user?.role === "faculty"}
-                onCheckedChange={(checked) => {
-                  if (checked) {
-                    login("faculty@gmail.com", "faculty");
-                  } else {
-                    login("student@gmail.com", "user");
-                  }
-                }}
-              />
-              <Label htmlFor="faculty-mode" className="cursor-pointer">Faculty Mode</Label>
-            </div>
-
             <div className="hidden sm:flex items-center gap-2">
-              <Link href="/login">
-                <Button variant="ghost" className="gap-2">
-                  <LogIn className="h-4 w-4" />
-                  Sign In
+              {user ? (
+                // Show logout button when logged in
+                <Button variant="ghost" className="gap-2" onClick={logout}>
+                  <LogOut className="h-4 w-4" />
+                  Logout
                 </Button>
-              </Link>
-              <Link href="/signup">
-                <Button className="gap-2 bg-gradient-to-r from-primary to-accent hover:opacity-90">
-                  <User className="h-4 w-4" />
-                  Sign Up
-                </Button>
-              </Link>
+              ) : (
+                // Show Sign In/Sign Up when logged out
+                <>
+                  <Link href="/login">
+                    <Button variant="ghost" className="gap-2">
+                      <LogIn className="h-4 w-4" />
+                      Sign In
+                    </Button>
+                  </Link>
+                  <Link href="/signup">
+                    <Button className="gap-2 bg-gradient-to-r from-primary to-accent hover:opacity-90">
+                      <User className="h-4 w-4" />
+                      Sign Up
+                    </Button>
+                  </Link>
+                </>
+              )}
             </div>
 
             <Button
@@ -133,7 +139,7 @@ export function Navbar() {
             className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-xl"
           >
             <div className="px-4 py-4 space-y-2">
-              {navLinks.map((link) => (
+              {user && navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -145,33 +151,34 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="pt-2 border-t border-border/50 space-y-2">
-                <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="ghost" className="w-full justify-start gap-3">
-                    <LogIn className="h-5 w-5" />
-                    Sign In
-                  </Button>
-                </Link>
-                <Link href="/signup" onClick={() => setMobileMenuOpen(false)}>
-                  <Button className="w-full gap-3 bg-gradient-to-r from-primary to-accent">
-                    <User className="h-5 w-5" />
-                    Sign Up
-                  </Button>
-                </Link>
-                <div className="flex items-center gap-2 px-4 py-2">
-                  <Switch
-                    id="faculty-mode-mobile"
-                    checked={user?.role === "faculty"}
-                    onCheckedChange={(checked) => {
-                      if (checked) {
-                        login("faculty@gmail.com", "faculty");
-                      } else {
-                        login("student@gmail.com", "user");
-                      }
+                {user ? (
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start gap-3"
+                    onClick={() => {
+                      logout();
                       setMobileMenuOpen(false);
                     }}
-                  />
-                  <Label htmlFor="faculty-mode-mobile">Faculty Mode</Label>
-                </div>
+                  >
+                    <LogOut className="h-5 w-5" />
+                    Logout
+                  </Button>
+                ) : (
+                  <>
+                    <Link href="/login" onClick={() => setMobileMenuOpen(false)}>
+                      <Button variant="ghost" className="w-full justify-start gap-3">
+                        <LogIn className="h-5 w-5" />
+                        Sign In
+                      </Button>
+                    </Link>
+                    <Link href="/signup" onClick={() => setMobileMenuOpen(false)}>
+                      <Button className="w-full gap-3 bg-gradient-to-r from-primary to-accent">
+                        <User className="h-5 w-5" />
+                        Sign Up
+                      </Button>
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
           </motion.div>
