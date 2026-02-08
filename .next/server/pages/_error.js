@@ -1,0 +1,8 @@
+const CHUNK_PUBLIC_PATH = "server/pages/_error.js";
+const runtime = require("../chunks/ssr/[turbopack]_runtime.js");
+runtime.loadChunk("server/chunks/ssr/48f6d_next_7f5f2bb8._.js");
+runtime.loadChunk("server/chunks/ssr/[root-of-the-server]__c75c51b7._.js");
+runtime.loadChunk("server/chunks/ssr/48f6d_next_72dff4d2._.js");
+runtime.loadChunk("server/chunks/ssr/48f6d_next_73ee9892._.js");
+runtime.getOrInstantiateRuntimeModule("[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/node_modules/next/dist/esm/build/templates/pages.js { INNER_PAGE => \"[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/node_modules/next/error.js [ssr] (ecmascript)\", INNER_DOCUMENT => \"[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/node_modules/next/document.js [ssr] (ecmascript)\", INNER_APP => \"[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/node_modules/next/app.js [ssr] (ecmascript)\" } [ssr] (ecmascript)", CHUNK_PUBLIC_PATH);
+module.exports = runtime.getOrInstantiateRuntimeModule("[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/node_modules/next/dist/esm/build/templates/pages.js { INNER_PAGE => \"[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/node_modules/next/error.js [ssr] (ecmascript)\", INNER_DOCUMENT => \"[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/node_modules/next/document.js [ssr] (ecmascript)\", INNER_APP => \"[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/node_modules/next/app.js [ssr] (ecmascript)\" } [ssr] (ecmascript)", CHUNK_PUBLIC_PATH).exports;

@@ -1,0 +1,7 @@
+const CHUNK_PUBLIC_PATH = "transform.js";
+const runtime = require("./build/chunks/[turbopack]_runtime.js");
+runtime.loadChunk("build/chunks/f4f0e_orchids-interview-prep-platform-main_postcss_config_mjs_transform_ts_4e16f903._.js");
+runtime.loadChunk("build/chunks/[root-of-the-server]__ca49bbc6._.js");
+runtime.getOrInstantiateRuntimeModule("[turbopack-node]/globals.ts [postcss] (ecmascript)", CHUNK_PUBLIC_PATH);
+runtime.getOrInstantiateRuntimeModule("[turbopack-node]/ipc/evaluate.ts/evaluate.js { INNER => \"[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/postcss.config.mjs/transform.ts { CONFIG => \\\"[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/postcss.config.mjs [postcss] (ecmascript)\\\" } [postcss] (ecmascript)\", RUNTIME => \"[turbopack-node]/ipc/evaluate.ts [postcss] (ecmascript)\" } [postcss] (ecmascript)", CHUNK_PUBLIC_PATH);
+module.exports = runtime.getOrInstantiateRuntimeModule("[turbopack-node]/ipc/evaluate.ts/evaluate.js { INNER => \"[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/postcss.config.mjs/transform.ts { CONFIG => \\\"[project]/orchids-interview-prep-platform-main/orchids-interview-prep-platform-main/postcss.config.mjs [postcss] (ecmascript)\\\" } [postcss] (ecmascript)\", RUNTIME => \"[turbopack-node]/ipc/evaluate.ts [postcss] (ecmascript)\" } [postcss] (ecmascript)", CHUNK_PUBLIC_PATH).exports;

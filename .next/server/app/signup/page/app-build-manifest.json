@@ -1,0 +1,27 @@
+{
+  "pages": {
+    "/signup/page": [
+      "static/chunks/48f6d_next_dist_5da74173._.js",
+      "static/chunks/f4f0e_orchids-interview-prep-platform-main_src_app_favicon_ico_mjs_f85a8c4f._.js",
+      "static/chunks/f4f0e_orchids-interview-prep-platform-main_src_app_globals_2d9f7de7.css",
+      "static/chunks/011a2_s-interview-prep-platform-main_orchids-interview-prep-platform-main_src_307a7734._.js",
+      "static/chunks/48f6d_motion-dom_dist_es_0695dbc0._.js",
+      "static/chunks/48f6d_framer-motion_dist_es_43f31bc8._.js",
+      "static/chunks/48f6d_tailwind-merge_dist_bundle-mjs_mjs_2b5920f5._.js",
+      "static/chunks/48f6d_28d6a675._.js",
+      "static/chunks/f4f0e_orchids-interview-prep-platform-main_src_app_layout_tsx_c0f8c50f._.js",
+      "static/chunks/f4f0e_orchids-interview-prep-platform-main_src_app_global-error_tsx_d0247dbc._.js",
+      "static/chunks/f4f0e_orchids-interview-prep-platform-main_src_app_global-error_tsx_f2a77038._.js",
+      "static/chunks/011a2_s-interview-prep-platform-main_orchids-interview-prep-platform-main_src_e28f881a._.js",
+      "static/chunks/48f6d_c455e257._.js",
+      "static/chunks/f4f0e_orchids-interview-prep-platform-main_src_app_signup_page_tsx_f2a77038._.js",
+      "static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_880c7482._.js",
+      "static/chunks/48f6d_next_dist_compiled_d0fde206._.js",
+      "static/chunks/48f6d_next_dist_client_7515af5f._.js",
+      "static/chunks/48f6d_next_dist_fe656ac8._.js",
+      "static/chunks/5937d_@swc_helpers_cjs_7e52a02f._.js",
+      "static/chunks/96e0b_chids-interview-prep-platform-main_orchids-interview-prep-platform-main_e69f0d32._.js",
+      "static/chunks/96e0b_chids-interview-prep-platform-main_orchids-interview-prep-platform-main_10eb70f2._.js"
+    ]
+  }
+}
